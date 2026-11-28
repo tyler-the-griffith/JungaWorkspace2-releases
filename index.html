@@ -1,1 +1,107 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Junga Workspace</title><body style="font-family:Georgia,serif;max-width:40rem;margin:4rem auto;padding:0 16px;background:#f6f1e7;color:#1c1e2b"><h1>Junga Workspace</h1><p>The first beta is on its way. Check back soon.</p></body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junga Workspace</title>
+<meta name="description" content="Junga Workspace: one library for your documents, photos and more, kept as plain files you own. Free beta.">
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --surface: #fffdf8;
+    --ink: #1c1e2b;
+    --muted: #62657a;
+    --line: #d9d0bf;
+    --accent: #8a3b12;
+    --on-accent: #fffdf8;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --mono: ui-monospace, 'JetBrains Mono', 'Cascadia Mono', 'DejaVu Sans Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #191a22;
+      --surface: #22232d;
+      --ink: #ecebe6;
+      --muted: #a3a5b5;
+      --line: #3a3b48;
+      --accent: #e08a5c;
+      --on-accent: #191a22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.06rem; line-height: 1.6; }
+  a { color: var(--accent); }
+  header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 3rem; }
+  .name { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; margin: 0; font-size: 2.3rem; font-weight: 600; line-height: 1.2; }
+  .beta { padding: 0.15rem 0.5rem; border: 1.5px solid var(--accent); border-radius: 4px; color: var(--accent); font-family: var(--mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; }
+  .lead { font-size: 1.2rem; margin: 0.8rem 0 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 1.4rem 0 0; font-family: var(--mono); font-size: 0.85rem; }
+  section { margin: 2.6rem 0; }
+  h2 { font-size: 1.45rem; margin: 0 0 0.6rem; }
+  h3 { font-size: 1.1rem; margin: 1.4rem 0 0.3rem; }
+  .download { padding: 1.4rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .button { display: inline-block; padding: 0.7rem 1.2rem; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-family: var(--mono); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+  .small { color: var(--muted); font-size: 0.92rem; }
+  .others { margin: 1rem 0 0; padding-left: 1.2rem; }
+  li { margin: 0.35rem 0; }
+  pre, code { font-family: var(--mono); font-size: 0.85rem; }
+  pre { overflow-x: auto; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { padding: 0.4rem 0.5rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .table { overflow-x: auto; }
+  footer { padding-bottom: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="name">Junga Workspace <span class="beta">BETA VERSION</span></h1>
+  <p class="lead">One library for your documents, photos and more, kept as ordinary files on your computer that you own. Write once, and see it as a styled page, Markdown, LaTeX and PDF.</p>
+  <nav><a href="#download">Download</a><a href="#roadmap">What's coming</a><a href="#feedback">Feedback</a><a href="agreement.html">Beta agreement</a><a href="privacy.html">Privacy</a></nav>
+</header>
+<main>
+  <section id="download" class="download">
+    <h2>Download the beta</h2>
+    <p id="pick"><a class="button" href="https://github.com/tyler-the-griffith/JungaWorkspace2-releases/releases/latest/download/Junga-Workspace.AppImage">Download for Linux (AppImage)</a></p>
+    <p id="not-yet" class="small" hidden></p>
+    <p class="small">Beta 0.2.0-beta.1. Free while it is a beta. Windows arrives in beta 2.</p>
+    <ul class="others small">
+      <li><a href="https://github.com/tyler-the-griffith/JungaWorkspace2-releases/releases/latest/download/Junga-Workspace.AppImage">Linux, any distribution: AppImage</a></li>
+      <li><a href="https://github.com/tyler-the-griffith/JungaWorkspace2-releases/releases/latest/download/Junga-Workspace.deb">Debian, Ubuntu and similar: .deb</a></li>
+      <li><a href="https://github.com/tyler-the-griffith/JungaWorkspace2-releases/releases/latest/download/Junga-Workspace.pacman">Arch and similar: .pacman</a></li>
+      <li><a href="https://github.com/tyler-the-griffith/JungaWorkspace2-releases/releases">Every version, with release notes</a></li>
+    </ul>
+    <h3>Installing</h3>
+    <p><strong>AppImage:</strong> make the file executable, then open it. In a terminal:</p>
+    <pre>chmod +x Junga-Workspace.AppImage
+./Junga-Workspace.AppImage</pre>
+    <p><strong>.deb:</strong> <code>sudo apt install ./Junga-Workspace.deb</code>. <strong>.pacman:</strong> <code>sudo pacman -U Junga-Workspace.pacman</code>.</p>
+    <p class="small">The first time it opens, the app shows the short beta agreement. Your library is a folder you choose, or a sample library to look around in first. When a newer beta is out, the BETA VERSION mark in the app shows a dot.</p>
+  </section>
+  <section id="roadmap">
+<h2>What we're refining next</h2>
+<p>Before adding anything new, we're making what's already here smooth to use. Your feedback decides what gets attention first.</p>
+<ul><li><strong>General UI.</strong> Where the controls live and how they are indicated, right click menus, fixing false affordances, making features transparent, keeping it all easy to read and use.</li><li><strong>Documents.</strong> Building a template, filling it in, and exporting or publishing should be quick in every format: styled documents, Markdown, LaTeX, posts and book pages.</li><li><strong>The library.</strong> Clearer ways to find and arrange your work, search across everything, and values you name once and reuse in many documents.</li><li><strong>Photos.</strong> A cleaner album page and better handling of pictures: faster, and less fiddly to arrange.</li><li><strong>Windows, a start-up screen and tutorials</strong> (beta 2). The Windows installer, a welcome that gets you going in a minute, and example documents that teach the main features as you read them.</li></ul>
+<h2>Coming after that</h2>
+<p>In the order we expect to build them. The order may change as we learn what you need most. There are no dates yet.</p>
+<ul><li><strong>Your own templates and libraries of them.</strong> One consistent way to save, organise and set defaults for anything you build, from page layouts and grids to styles.</li><li><strong>Simple photo editing.</strong> The everyday fixes (crop, straighten, light and colour) without leaving the app.</li><li><strong>Better importing.</strong> Bring in files from other apps cleanly and as they should be with a nice widget that gives you the right amount of control up front.</li><li><strong>Spreadsheets and graphing.</strong> A spreadsheet and a graphing calculator built for working with numbers that can carry units.</li><li><strong>A code editor.</strong> Write and run code natively.</li><li><strong>A technical calculator.</strong> Mathematics, physics and engineering *relations* built in (thermodynamics and gas dynamics among them). Pre-packaged and your own library for you specifically.</li><li><strong>Engineering figures.</strong> The repeated diagrams, plots, and tables of aerospace engineering and related fields, such as T-s diagrams, flow schematics, and Gantt charts, built in, with room to add your own and use to streamline your thought processes.</li><li><strong>Technical drawings.</strong> Make and change technical drawings in two and three dimensions.</li><li><strong>Diagrams.</strong> Visual artifacts, mind maps, flowcharts and anything else you can make in Powerpoint.</li><li><strong>A community library.</strong> Share templates and work with other people, and use theirs.</li><li><strong>Working together.</strong> Collaboration across multiple team members. Comments, suggestions, and editing on shared work. Release a dependant collaborator tier for teamates who don't have a JW license to open and read and comment and export work that their collaborator shares with them. To edit/create, you need your own license, but anyone can do anything else.</li><li><strong>Websites.</strong> Make and manage your own site from your library.</li><li><strong>Selling.</strong> Keep an inventory of things, with a marketplace to sell them if you want or to draft the materials you need to sell them elsewhere.</li><li><strong>Quizzes and games.</strong> A place for quizzes and little games you make for fun or learning, with a few of my favorites included.</li><li><strong>A messaging hub.</strong> Your conversations from other apps in one place. A control center for all your messaging. This is the only one that hard requires ai agents and is thus opt in so users who want no ai integration or who don't want that extent of it are completely safe.</li><li><strong>AI integration.</strong> Opt in for integrating your prefered AI so that it can work with your library in the same workspaces you use when you ask it to.</li><li><strong>Your work on all your devices.</strong> The same library on your computers and phone. Different interfaces tailored to mobile. Using tailscale or some other platform, users can have their data on one device or their own server and use their other devices to access and manipulate things in a streamlined UI.</li></ul>
+  </section>
+  <section id="feedback">
+    <h2>Tell us what you think</h2>
+    <p>Everything you send is read, and it decides what gets refined first. In the app, click <strong>BETA VERSION</strong> beside the name, then <strong>Send feedback</strong>: the form opens with your version filled in. Or use the <a href="https://docs.google.com/forms/d/e/1FAIpQLSeW-BdkY5uvKR_70NZ6ZnAQtSUbaTG8E6gat4DatmzABSOFWQ/viewform">feedback form</a> directly. Every question is optional, and the first one is a blank page for whatever you want to say.</p>
+  </section>
+</main>
+<footer class="small">Junga Workspace is made by Junga LLC, Fort Collins, Colorado. <a href="agreement.html">Beta agreement</a> · <a href="privacy.html">Privacy</a> · <a href="THIRD-PARTY-NOTICES.txt">Open-source notices</a></footer>
+<script>
+  // Point the big button at the visitor's system.
+  (function () {
+    var ua = navigator.userAgent;
+    var note = document.getElementById('not-yet');
+    if (/Windows/i.test(ua)) { note.hidden = false; note.textContent = 'You are on Windows. The Windows version arrives in beta 2; the Linux files are below.'; }
+    else if (/Mac OS X|Macintosh/i.test(ua) && !/Mobile/i.test(ua)) { note.hidden = false; note.textContent = 'You are on a Mac. There is no Mac version yet; the Linux files are below.'; }
+    else if (/Android|iPhone|iPad/i.test(ua)) { note.hidden = false; note.textContent = 'Junga Workspace runs on computers for now. Phone versions come later.'; }
+  })();
+</script>
+</body>
+</html>

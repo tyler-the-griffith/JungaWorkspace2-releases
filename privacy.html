@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy</title>
+<meta name="description" content="Junga Workspace: one library for your documents, photos and more, kept as plain files you own. Free beta.">
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --surface: #fffdf8;
+    --ink: #1c1e2b;
+    --muted: #62657a;
+    --line: #d9d0bf;
+    --accent: #8a3b12;
+    --on-accent: #fffdf8;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --mono: ui-monospace, 'JetBrains Mono', 'Cascadia Mono', 'DejaVu Sans Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #191a22;
+      --surface: #22232d;
+      --ink: #ecebe6;
+      --muted: #a3a5b5;
+      --line: #3a3b48;
+      --accent: #e08a5c;
+      --on-accent: #191a22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.06rem; line-height: 1.6; }
+  a { color: var(--accent); }
+  header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 3rem; }
+  .name { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; margin: 0; font-size: 2.3rem; font-weight: 600; line-height: 1.2; }
+  .beta { padding: 0.15rem 0.5rem; border: 1.5px solid var(--accent); border-radius: 4px; color: var(--accent); font-family: var(--mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; }
+  .lead { font-size: 1.2rem; margin: 0.8rem 0 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 1.4rem 0 0; font-family: var(--mono); font-size: 0.85rem; }
+  section { margin: 2.6rem 0; }
+  h2 { font-size: 1.45rem; margin: 0 0 0.6rem; }
+  h3 { font-size: 1.1rem; margin: 1.4rem 0 0.3rem; }
+  .download { padding: 1.4rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .button { display: inline-block; padding: 0.7rem 1.2rem; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-family: var(--mono); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+  .small { color: var(--muted); font-size: 0.92rem; }
+  .others { margin: 1rem 0 0; padding-left: 1.2rem; }
+  li { margin: 0.35rem 0; }
+  pre, code { font-family: var(--mono); font-size: 0.85rem; }
+  pre { overflow-x: auto; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { padding: 0.4rem 0.5rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .table { overflow-x: auto; }
+  footer { padding-bottom: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>
+</head>
+<body>
+<header><p class="name"><a href="./" style="color:inherit;text-decoration:none">Junga Workspace</a> <span class="beta">BETA VERSION</span></p></header><main><h2>Junga Workspace Beta Privacy Policy</h2>
+<p>Effective 28 November 2026. The beta sends Junga nothing. It has no account, no license check and no analytics, and your files never leave your computer.</p>
+<p>It goes online in two cases only:</p>
+<div class="table"><table><tr><th>When</th><th>What is sent</th><th>To whom</th></tr><tr><td>Each time the Software starts, to see whether a newer beta exists</td><td>A request for the latest release, and your computer's internet address as with any website</td><td>GitHub, which hosts Junga's public releases page</td></tr><tr><td>A LaTeX document asks for a TeX package or font that did not ship with the Software</td><td>Requests for those files by name, and your computer's internet address as with any download</td><td>The Tectonic project's file server (relay.fullyjustified.net), run by the open-source Tectonic project, not by Junga</td></tr></table></div>
+<p>Links you click in a document open in your own web browser, under that site's own policies.</p>
+<p>If you email us feedback, we keep your messages and email address to reply and to improve the beta, for up to 2 years, and we never sell them. Feedback sent through the Send feedback button goes to a Google Form, under Google's privacy policy, with the app version and operating system the button fills in. You can ask us to delete your feedback or messages at griffithtyler23@gmail.com.</p>
+<p>When later versions add a license check, this policy will change, and the new version will be shown in the Software before it applies.</p></main><footer class="small">Junga Workspace is made by Junga LLC, Fort Collins, Colorado. <a href="agreement.html">Beta agreement</a> · <a href="privacy.html">Privacy</a> · <a href="THIRD-PARTY-NOTICES.txt">Open-source notices</a></footer>
+</body>
+</html>
