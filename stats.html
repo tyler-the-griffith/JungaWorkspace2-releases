@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads</title>
+<meta name="description" content="Junga Workspace: one library for your documents, photos and more, kept as plain files you own. Free beta.">
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --surface: #fffdf8;
+    --ink: #1c1e2b;
+    --muted: #62657a;
+    --line: #d9d0bf;
+    --accent: #8a3b12;
+    --on-accent: #fffdf8;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --mono: ui-monospace, 'JetBrains Mono', 'Cascadia Mono', 'DejaVu Sans Mono', Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #191a22;
+      --surface: #22232d;
+      --ink: #ecebe6;
+      --muted: #a3a5b5;
+      --line: #3a3b48;
+      --accent: #e08a5c;
+      --on-accent: #191a22;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.06rem; line-height: 1.6; }
+  a { color: var(--accent); }
+  header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 3rem; }
+  .name { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; margin: 0; font-size: 2.3rem; font-weight: 600; line-height: 1.2; }
+  .beta { padding: 0.15rem 0.5rem; border: 1.5px solid var(--accent); border-radius: 4px; color: var(--accent); font-family: var(--mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; }
+  .lead { font-size: 1.2rem; margin: 0.8rem 0 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 1.4rem 0 0; font-family: var(--mono); font-size: 0.85rem; }
+  section { margin: 2.6rem 0; }
+  h2 { font-size: 1.45rem; margin: 0 0 0.6rem; }
+  h3 { font-size: 1.1rem; margin: 1.4rem 0 0.3rem; }
+  .download { padding: 1.4rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .button { display: inline-block; padding: 0.7rem 1.2rem; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-family: var(--mono); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+  .small { color: var(--muted); font-size: 0.92rem; }
+  .others { margin: 1rem 0 0; padding-left: 1.2rem; }
+  li { margin: 0.35rem 0; }
+  pre, code { font-family: var(--mono); font-size: 0.85rem; }
+  pre { overflow-x: auto; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { padding: 0.4rem 0.5rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .table { overflow-x: auto; }
+  footer { padding-bottom: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+</style>
+</head>
+<body>
+<header><p class="name"><a href="./" style="color:inherit;text-decoration:none">Junga Workspace</a> <span class="beta">BETA VERSION</span></p></header><main>
+  <style>
+    .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.8rem; margin: 1.2rem 0; }
+    .figure { padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .figure b { display: block; font-size: 2rem; line-height: 1.1; }
+    .figure span { color: var(--muted); font-family: var(--mono); font-size: 0.8rem; }
+    .chart { margin: 1.4rem 0; padding: 0.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .chart svg { display: block; width: 100%; height: auto; }
+    .chart text { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+    .chart .grid { stroke: var(--line); stroke-width: 1; }
+    .chart .all { stroke: var(--accent); }
+    .chart .windows { stroke: #3d6fb4; }
+    .chart .linux { stroke: #3f8f6b; }
+    .chart path { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+    .key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0.6rem 0 0; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+    .key i { display: inline-block; width: 0.9rem; height: 0.2rem; margin-right: 0.4rem; vertical-align: middle; border-radius: 1px; }
+    td.n, th.n { text-align: right; font-family: var(--mono); }
+  </style>
+  <h2>Downloads</h2>
+  <p class="small" id="as-of">Counting…</p>
+  <div class="figures" id="figures"></div>
+  <div class="chart">
+    <div id="chart"></div>
+    <p class="key"><span><i style="background: var(--accent)"></i>All</span><span><i style="background: #3d6fb4"></i>Windows</span><span><i style="background: #3f8f6b"></i>Linux</span></p>
+  </div>
+  <h3>By release</h3>
+  <div class="table"><table id="releases"></table></div>
+  <p class="small">These are downloads of the installers as GitHub counts them, not installs: one person may download twice, and a download may never be opened. The app itself reports nothing (<a href="privacy.html">privacy</a>). The line is drawn from one count a day; today's figures are asked for as this page opens.</p>
+</main>
+<script>
+  (async function () {
+    var LINUX = ['appimage', 'deb', 'pacman'];
+    var NAMES = { windows: 'Windows', appimage: 'AppImage', deb: '.deb', pacman: '.pacman' };
+    var platformOf = function (name) { return /\.exe$/.test(name) ? 'windows' : /\.AppImage$/.test(name) ? 'appimage' : /\.deb$/.test(name) ? 'deb' : /\.pacman$/.test(name) ? 'pacman' : null; };
+    var sum = function (row, keys) { return keys.reduce(function (total, key) { return total + (row[key] || 0); }, 0); };
+    var totals = function (counts) {
+      var out = { all: 0, windows: 0, linux: 0 };
+      Object.keys(counts).forEach(function (tag) { out.windows += sum(counts[tag], ['windows']); out.linux += sum(counts[tag], LINUX); });
+      out.all = out.windows + out.linux;
+      return out;
+    };
+    var el = function (tag, text, cls) { var made = document.createElement(tag); if (text !== undefined) made.textContent = text; if (cls) made.className = cls; return made; };
+
+    // The days written down so far, then today as GitHub has it now (where it answers).
+    var days = await fetch('stats/downloads.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    try {
+      var releases = await fetch('https://api.github.com/repos/tyler-the-griffith/JungaWorkspace2-releases/releases?per_page=100').then(function (r) { if (!r.ok) throw new Error(); return r.json(); });
+      var counts = {};
+      releases.forEach(function (release) {
+        var row = {};
+        release.assets.forEach(function (asset) { var p = platformOf(asset.name); if (p) row[p] = (row[p] || 0) + asset.download_count; });
+        counts[release.tag_name] = row;
+      });
+      var today = new Date().toISOString().slice(0, 10);
+      days = days.filter(function (day) { return day.date !== today; }).concat([{ date: today, counts: counts }]);
+    } catch (problem) { /* The days written down are shown without today. */ }
+    if (!days.length) { document.getElementById('as-of').textContent = 'No counts yet.'; return; }
+
+    var last = days[days.length - 1];
+    var now = totals(last.counts);
+    document.getElementById('as-of').textContent = 'As of ' + last.date + ', since the first beta.';
+    var figures = document.getElementById('figures');
+    [['All downloads', now.all], ['Windows', now.windows], ['Linux', now.linux], ['Releases', Object.keys(last.counts).length]].forEach(function (each) {
+      var box = el('div', undefined, 'figure');
+      box.appendChild(el('b', String(each[1])));
+      box.appendChild(el('span', each[0]));
+      figures.appendChild(box);
+    });
+
+    // By release, newest first.
+    var table = document.getElementById('releases');
+    var head = el('tr');
+    ['Release', 'Windows', 'AppImage', '.deb', '.pacman', 'All'].forEach(function (name, i) { head.appendChild(el('th', name, i ? 'n' : '')); });
+    table.appendChild(head);
+    Object.keys(last.counts).sort().reverse().forEach(function (tag) {
+      var row = last.counts[tag];
+      var line = el('tr');
+      line.appendChild(el('td', tag));
+      Object.keys(NAMES).forEach(function (key) { line.appendChild(el('td', String(row[key] || 0), 'n')); });
+      line.appendChild(el('td', String(sum(row, Object.keys(NAMES))), 'n'));
+      table.appendChild(line);
+    });
+
+    // The running totals, a point a day.
+    var W = 720, H = 260, L = 38, R = 12, T = 12, B = 26;
+    var points = days.map(function (day) { return { date: day.date, at: Date.parse(day.date), totals: totals(day.counts) }; });
+    var from = points[0].at, to = Math.max(points[points.length - 1].at, from + 86400000);
+    var top = Math.max(4, Math.ceil(now.all * 1.1));
+    var x = function (at) { return L + ((at - from) / (to - from)) * (W - L - R); };
+    var y = function (n) { return T + (1 - n / top) * (H - T - B); };
+    var line = function (key) { return points.map(function (p, i) { return (i ? 'L' : 'M') + x(p.at).toFixed(1) + ' ' + y(p.totals[key]).toFixed(1); }).join(' '); };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Downloads so far, day by day">';
+    for (var i = 0; i <= 4; i++) {
+      var n = Math.round((top * i) / 4);
+      svg += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(n) + '" y2="' + y(n) + '"/><text x="' + (L - 6) + '" y="' + (y(n) + 4) + '" text-anchor="end">' + n + '</text>';
+    }
+    svg += '<text x="' + L + '" y="' + (H - 6) + '">' + points[0].date + '</text><text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + points[points.length - 1].date + '</text>';
+    ['linux', 'windows', 'all'].forEach(function (key) {
+      svg += '<path class="' + key + '" d="' + line(key) + '"/>';
+      if (points.length === 1) svg += '<circle cx="' + x(points[0].at) + '" cy="' + y(points[0].totals[key]) + '" r="3.5" fill="none" class="' + key + '" stroke-width="2.2"/>';
+    });
+    document.getElementById('chart').innerHTML = svg + '</svg>';
+  })();
+</script>
+<footer class="small">Junga Workspace is made by Junga LLC, Fort Collins, Colorado. <a href="agreement.html">Beta agreement</a> · <a href="privacy.html">Privacy</a> · <a href="THIRD-PARTY-NOTICES.txt">Open-source notices</a></footer>
+</body>
+</html>
