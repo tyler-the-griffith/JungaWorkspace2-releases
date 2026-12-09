@@ -94,5 +94,21 @@
     "pacman": 1
    }
   }
+ },
+ {
+  "date": "2026-12-09",
+  "counts": {
+   "v0.2.0-beta.2": {
+    "windows": 2,
+    "appimage": 4,
+    "deb": 2,
+    "pacman": 1
+   },
+   "v0.2.0-beta.1": {
+    "appimage": 3,
+    "deb": 1,
+    "pacman": 1
+   }
+  }
  }
 ]
